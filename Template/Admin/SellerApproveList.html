@@ -1,0 +1,72 @@
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% include 'Admin/header.html' %}
+ 
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    {% block content %}
+                    <h2 style="margin-bottom: 20px; font-weight: 700; color: #333;">
+                Pending Sellers for Approval
+            </h2>
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="border-bottom font-weight-bold">
+                            <tr>
+                                <th>Seller Id</th>
+                                <th>Seller Name</th>
+                                <th>Company</th>
+                                <th>Email</th>
+                                <th>Username</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>State</th>
+                                <th>City</th>
+                                <th>Image</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for list in SellerList %}
+                            <tr>
+                                <td>{{ list.SellerId }}</td>
+                                <td>{{ list.SellerName }}</td>
+                                <td>{{ list.CompanyName }}</td>
+                                <td>{{ list.Email }}</td>
+                                <td>{{ list.Username }}</td>
+                                <td>{{ list.Phone }}</td>
+                                <td>{{ list.Address }}</td>
+                                <td>{{ list.StateId.StateName }}</td>
+                                <td>{{ list.CityId.CityName }}</td>
+                                <td><img src="{{ list.Img.url }}" width="100px" height="70px"></td>
+                                <td>{{ list.Description }}</td>
+                                <td>{{ list.IsActivated }}</td>
+                                <td><a href="{% url 'SellerTransUpdate' list.SellerId %}"
+                                        class="btn btn-outline-success">Update</a></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                    {% endblock content%}
+                </div>
+            </div>
+        </div>
+ 
+
+<!-- End QT -->
+
+<!-- Start Menu -->
+
+<!-- End Menu -->
+
+<!-- Start Gallery -->
+
+<!-- Start Contact info -->
+<style>
+ 
+
+</style>

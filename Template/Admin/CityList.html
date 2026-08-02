@@ -1,0 +1,53 @@
+{% load static %}
+{% load crispy_forms_tags %}
+{% include 'Admin/header.html' %}
+ 
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    {% block content %}
+                    <h2 style="margin-bottom: 20px; font-weight: 700; color: #333; text-align: center;">City List</h2>
+                    <a href="{% url 'CityTrans' %}" class="btn btn-outline-success">Add New</a>
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="border-bottom font-weight-bold">
+                            <tr>
+                                <th>City Id</th>
+                                <th>City Name</th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for list in CityList %}
+                            <Tr>
+                                <Td>{{list.CityId}}</Td>
+                                <Td>{{list.CityName}}</Td>
+                                <Td><a href="{% url 'CityTrans' list.CityId %}"
+                                        class="btn btn-outline-success">Update</a></Td>
+                                </Td>
+                                <Td>
+                                    <a href="{% url 'CityDelete' list.CityId %}" class="btn btn-outline-danger btn-sm">
+                                        Delete
+                                    </a>
+                                </Td>
+                            </Tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% endblock content%}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- End QT -->
+
+<!-- Start Menu -->
+
+<!-- End Menu -->
+
+<!-- Start Gallery -->
+
+<!-- Start Contact info -->
+

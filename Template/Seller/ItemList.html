@@ -1,0 +1,64 @@
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% include 'Seller/header.html' %}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            {% block content %}
+            <h2 style="margin-bottom: 20px; font-weight: 700; color: #333; text-align: center;">
+                Item List
+            </h2>
+            <a href="{% url 'ItemTrans' %}" class="btn btn-outline-primary mb-3">
+                Add New
+            </a>
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="border-bottom font-weight-bold">
+                    <tr>
+                        <th>Item Id</th>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Sub Category</th>
+                        <th>Seller Name</th>
+                        <th>Image</th>
+                        <th>Price</th>
+                        <th>Duration</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for list in ItemList %}
+                    <tr>
+                        <td>{{ list.ItemId }}</td>
+                        <td>{{ list.ItemName }}</td>
+                        <td>{{ list.CategoryId.CategoryName }}</td>
+                        <td>{{ list.SubCategoryId.SubCategoryName }}</td>
+                        <td>{{ list.SellerId.SellerName }}</td>
+                        <td>
+                            {% if list.Img %}
+                            <img src="{{ list.Img.url }}" width="100px" height="70px">
+                            {% else %}
+                            <img src="{% static 'images/no-image.png' %}">
+                            {% endif %}
+                        </td>
+                        <td>{{ list.Price }}</td>
+                        <td>{{ list.Duration }}</td>
+                        <td>{{ list.Status }}</td>
+                        <td>
+                            <a href="{% url 'ItemTrans' list.ItemId %}" class="btn btn-outline-success">
+                                Update
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% endblock content%}
+        </div>
+    </div>
+</div>
+</div>
+</div>

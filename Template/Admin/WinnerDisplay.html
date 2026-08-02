@@ -1,0 +1,584 @@
+{% load static %}
+{% include 'Admin/header.html' %}
+{% block content %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  .winner-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 20px 40px;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Ambient glow orbs */
+  .winner-page::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    border-radius: 50%;
+    animation: floatOrb 8s ease-in-out infinite;
+  }
+
+  .winner-page::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, transparent 70%);
+    bottom: -80px;
+    left: -80px;
+    border-radius: 50%;
+    animation: floatOrb 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes floatOrb {
+
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+      transform: translate(30px, -40px) scale(1.15);
+    }
+  }
+
+  /* Confetti canvas */
+  #confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Winner card */
+  .winner-card {
+    position: relative;
+    z-index: 10;
+    max-width: 520px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    padding: 48px 40px;
+    text-align: center;
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.3),
+      0 0 80px rgba(255, 215, 0, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    animation: cardReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  }
+
+  @keyframes cardReveal {
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Trophy icon container */
+  .trophy-wrapper {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 24px;
+    background: linear-gradient(135deg, #ffd700, #ffaa00, #ff8c00);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      0 0 40px rgba(255, 215, 0, 0.3),
+      0 0 80px rgba(255, 170, 0, 0.15);
+    opacity: 0;
+    transform: scale(0);
+    animation: trophyPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s forwards;
+    position: relative;
+  }
+
+  .trophy-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ffd700, #ffaa00, #ffd700);
+    z-index: -1;
+    animation: rotateBorder 4s linear infinite;
+  }
+
+  @keyframes rotateBorder {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes trophyPop {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .trophy-icon {
+    font-size: 48px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  }
+
+  /* Shimmer ring behind trophy */
+  .shimmer-ring {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 215, 0, 0.2);
+    animation: shimmerPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes shimmerPulse {
+
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.4;
+    }
+
+    50% {
+      transform: scale(1.15);
+      opacity: 0;
+    }
+  }
+
+  /* Heading */
+  .winner-heading {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #ffd700;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 1s forwards;
+  }
+
+  .winner-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 32px;
+    line-height: 1.2;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 1.1s forwards;
+  }
+
+  .winner-title .highlight {
+    background: linear-gradient(135deg, #ffd700, #ffaa00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Info rows */
+  .info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  .info-row:nth-child(1) {
+    animation: slideIn 0.5s ease 1.2s forwards;
+  }
+
+  .info-row:nth-child(2) {
+    animation: slideIn 0.5s ease 1.35s forwards;
+  }
+
+  .info-row:nth-child(3) {
+    animation: slideIn 0.5s ease 1.5s forwards;
+  }
+
+  .info-row:nth-child(4) {
+    animation: slideIn 0.5s ease 1.65s forwards;
+  }
+
+  @keyframes slideIn {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .info-row:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 215, 0, 0.2);
+    transform: translateX(4px);
+  }
+
+  .info-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .info-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .info-value.bid-amount {
+    color: #4ade80;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  /* Congratulations banner */
+  .congrats-banner {
+    padding: 18px 24px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.12), rgba(255, 170, 0, 0.08));
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 16px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 1.8s forwards;
+  }
+
+  .congrats-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffd700;
+    margin: 0;
+  }
+
+  .congrats-sub {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 4px;
+  }
+
+  /* No winner state */
+  .no-winner-card {
+    position: relative;
+    z-index: 10;
+    max-width: 460px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 48px 40px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    animation: cardReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+
+  .no-winner-icon {
+    font-size: 56px;
+    margin-bottom: 16px;
+    opacity: 0.7;
+  }
+
+  .no-winner-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  .no-winner-text {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 1.6;
+  }
+
+  /* Back button */
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 12px 28px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 2s forwards;
+  }
+
+  .back-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 215, 0, 0.3);
+    color: #ffd700;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.1);
+  }
+
+  /* Sparkle particles */
+  .sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #ffd700;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  @keyframes sparkleFloat {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate(var(--tx), var(--ty)) scale(0);
+    }
+  }
+</style>
+
+<div class="winner-page" id="winner-page">
+  <canvas id="confetti-canvas"></canvas>
+
+  {% if winner %}
+  <div class="winner-card" id="winner-card">
+    <div class="trophy-wrapper">
+      <div class="shimmer-ring"></div>
+      <span class="trophy-icon">🏆</span>
+    </div>
+
+    <p class="winner-heading">Auction Winner</p>
+    <h1 class="winner-title">
+      Congratulations, <span class="highlight">{{ winner.BuyerName }}</span>!
+    </h1>
+
+    <div class="info-grid">
+      <div class="info-row">
+        <span class="info-label">Item</span>
+        <span class="info-value">{{ ItemName }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Winner</span>
+        <span class="info-value">{{ winner.BuyerName }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Winning Bid</span>
+        <span class="info-value bid-amount">🪙 {{ winner.BidCoin }} Coins</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Date</span>
+        <span class="info-value">{{ Date }}</span>
+      </div>
+    </div>
+
+    <div class="congrats-banner">
+      <p class="congrats-text">🎉 Winner Verified!</p>
+      <p class="congrats-sub">This bid was the lowest unique bid for the auction.</p>
+    </div>
+
+    <a href="{% url 'AdminViewList' %}" class="back-btn">
+      ← Back to Auctions
+    </a>
+  </div>
+
+  {% else %}
+
+  <div class="no-winner-card">
+    <div class="no-winner-icon">📭</div>
+    <h2 class="no-winner-title">No Winner Found</h2>
+    <p class="no-winner-text">
+      There are no valid unique bids for this auction item yet.<br>
+      The winner will be determined once valid bids are placed.
+    </p>
+    <a href="{% url 'AdminViewList' %}" class="back-btn" style="animation-delay: 1s;">
+      ← Back to Auctions
+    </a>
+  </div>
+
+  {% endif %}
+</div>
+
+<script>
+  // ── Confetti Celebration Animation ──
+  (function () {
+    const canvas = document.getElementById('confetti-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    });
+
+    const colors = [
+      '#ffd700', '#ff6b6b', '#4ecdc4', '#45b7d1',
+      '#a855f7', '#f97316', '#22d3ee', '#fb7185',
+      '#34d399', '#fbbf24', '#818cf8', '#f472b6'
+    ];
+
+    const particles = [];
+    const PARTICLE_COUNT = 150;
+    const DURATION = 4000; // ms
+    let startTime = null;
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * W;
+        this.y = Math.random() * -H * 0.5;
+        this.w = Math.random() * 10 + 5;
+        this.h = Math.random() * 6 + 3;
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        this.vx = (Math.random() - 0.5) * 4;
+        this.vy = Math.random() * 3 + 2;
+        this.rotation = Math.random() * 360;
+        this.rotationSpeed = (Math.random() - 0.5) * 12;
+        this.opacity = 1;
+        this.shape = Math.random() > 0.5 ? 'rect' : 'circle';
+      }
+      update(fade) {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.04; // gravity
+        this.rotation += this.rotationSpeed;
+        this.opacity = fade;
+        if (this.y > H + 20) {
+          this.y = -20;
+          this.x = Math.random() * W;
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        ctx.translate(this.x, this.y);
+        ctx.rotate((this.rotation * Math.PI) / 180);
+        ctx.fillStyle = this.color;
+        if (this.shape === 'rect') {
+          ctx.fillRect(-this.w / 2, -this.h / 2, this.w, this.h);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, this.w / 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    // Only run confetti if winner exists
+    const hasWinner = document.getElementById('winner-card');
+    if (hasWinner) {
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push(new Particle());
+      }
+
+      function animate(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+
+        ctx.clearRect(0, 0, W, H);
+
+        if (elapsed < DURATION) {
+          // Fade out in the last 1s
+          const fade = elapsed > DURATION - 1000
+            ? 1 - (elapsed - (DURATION - 1000)) / 1000
+            : 1;
+
+          particles.forEach(p => {
+            p.update(fade);
+            p.draw();
+          });
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, W, H);
+          canvas.remove();
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // Sparkle particles around trophy
+    if (hasWinner) {
+      const trophyEl = document.querySelector('.trophy-wrapper');
+      if (trophyEl) {
+        setTimeout(() => {
+          for (let i = 0; i < 12; i++) {
+            setTimeout(() => {
+              const sparkle = document.createElement('div');
+              sparkle.className = 'sparkle';
+              const rect = trophyEl.getBoundingClientRect();
+              const page = document.getElementById('winner-page');
+              const pageRect = page.getBoundingClientRect();
+              sparkle.style.left = (rect.left - pageRect.left + rect.width / 2 + (Math.random() - 0.5) * 60) + 'px';
+              sparkle.style.top = (rect.top - pageRect.top + rect.height / 2 + (Math.random() - 0.5) * 60) + 'px';
+              sparkle.style.setProperty('--tx', (Math.random() - 0.5) * 80 + 'px');
+              sparkle.style.setProperty('--ty', (Math.random() - 0.5) * 80 + 'px');
+              sparkle.style.animation = `sparkleFloat ${0.8 + Math.random() * 0.5}s ease-out forwards`;
+              sparkle.style.width = (3 + Math.random() * 4) + 'px';
+              sparkle.style.height = sparkle.style.width;
+              page.appendChild(sparkle);
+              setTimeout(() => sparkle.remove(), 1500);
+            }, i * 100);
+          }
+        }, 1200);
+      }
+    }
+  })();
+</script>
+
+{% endblock content %}

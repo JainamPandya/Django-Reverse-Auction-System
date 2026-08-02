@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        .container {
+             min-height: calc(100vh - 100px);
+            display: flex;
+            justify-content: center;
+            padding-top: 120px;
+            align-items: center;
+        }
+
+        .card {
+            background: #fff;
+            padding: 35px;
+            width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .card h2 {
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        .radio-group {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        input[type=text],
+        input[type=email] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #007bff;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .msg {
+            margin-top: 10px;
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+{% include 'header.html' %}
+
+<div class="container">
+
+    {% block content %}
+
+    <div class="card">
+        <h2>Forgot Password</h2>
+
+        <form action="forgotpassword" method="POST">
+            {% csrf_token %}
+
+            <div class="radio-group">
+                <label><input type="radio" name="User" value="User" required> User</label>
+                <label><input type="radio" name="User" value="Seller"> Seller</label>
+            </div>
+
+            <div class="form-group">
+                <input type="text" name="Username" placeholder="Username" value="{{Username}}" required>
+            </div>
+
+            <div class="form-group">
+                <input type="email" name="Emailid" placeholder="Email ID" value="{{Emailid}}" required>
+            </div>
+
+            <button type="submit" class="btn">Submit</button>
+
+            <div class="msg">
+                {{msg}}
+            </div>
+        </form>
+    </div>
+
+    {% endblock content %}
+
+</div>
+
+</body>
+</html>

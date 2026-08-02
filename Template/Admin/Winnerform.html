@@ -1,0 +1,54 @@
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% include 'Admin/header.html' %}
+
+{% block content %}
+
+<div style="padding-top: 100px; margin-left: 600px;">
+    <h2>Bidding Form</h2>
+
+    <form method="POST" action="{% url 'WinnerTranss' %}">
+        {% csrf_token %}
+
+         
+
+        <!-- Item ID -->
+        <p>
+            <label for="ItemId">Item Name:</label>
+            <input type="text" id="ItemId" name="ItemId" value="{{ ItemName }}">
+        </p>
+
+        <!-- User -->
+        <p>
+            <label for="User">User:</label>
+            <input type="text" id="User" name="User" value="{{ BuyerName }}">
+        </p>
+
+        <!-- Date -->
+        <p>
+            <label for="TDate">Date:</label>
+            <input type="text" id="TDate" name="TDate" value="{{ Date|date:'Y-m-d' }}">
+        </p>
+
+        <!-- Bid Amount -->
+        <p>
+            <label for="Coin">Bid Amount:</label>
+            <input type="number" id="Coin" name="Coin" value="{{ BidCoin}}">
+        </p>
+
+        <!-- Submit -->
+        <p>
+            <input type="submit" value="Submit">
+        </p>
+
+        <!-- Message -->
+        <p>
+           
+
+           
+
+    </form>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,99 @@
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% include 'Admin/header.html' %}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            {% block content %}
+            <a href="{% url 'ItemApproveList' %}" class="btn btn-success"
+                style="margin-bottom: 20px; padding: 10px 20px; font-weight: 600; border-radius: 8px;">
+                View Pending Approvals
+            </a>
+            <h2 style="margin-bottom: 20px; font-weight: 700; color: #333;">
+                Already Approved Items
+            </h2>
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="border-bottom font-weight-bold">
+                    <tr>
+                        <th>Item Id</th>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Sub Category</th>
+                        <th>Seller Name</th>
+                        <th>Image</th>
+                        <th>Price</th>
+                        <th>Duration</th>
+                        <th>Status</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for list in ItemList %}
+                    <tr>
+                        <td>{{ list.ItemId }}</td>
+                        <td>{{ list.ItemName }}</td>
+                        <td>{{ list.CategoryId.CategoryName }}</td>
+                        <td>{{ list.SubCategoryId.SubCategoryName }}</td>
+                        <td>{{ list.SellerId.SellerName }}</td>
+                        <td>
+                            {% if list.Img %}
+                            <img src="{{ list.Img.url }}" width="100px" height="70px">
+                            {% else %}
+                            <img src="{% static 'images/no-image.png' %}">
+                            {% endif %}
+                        </td>
+                        <td>{{ list.Price }}</td>
+                        <td>{{ list.Duration }}</td>
+                        <td>{{ list.Status }}</td>
+                        <td>
+                            <a href="{% url 'ItemTransUpdate' list.ItemId %}" class="btn btn-outline-success">
+                                Update
+                            </a>
+                        </td>
+                        <td>
+                            <a href="{% url 'ItemDelete' list.ItemId %}" class="btn btn-outline-danger btn-sm">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% endblock content%}
+        </div>
+    </div>
+</div>
+</div>
+</div>
+
+<style>
+    table {
+        background-color: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    thead {
+        background-color: #007bff;
+        color: white;
+    }
+
+    th,
+    td {
+        font-size: 14px;
+        padding: 10px;
+        white-space: nowrap;
+    }
+
+    td img {
+        border-radius: 6px;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f2f2f2;
+    }
+</style>

@@ -1,0 +1,472 @@
+/* =============================================
+   Reverse Auction – Homepage Stylesheet
+   ============================================= */
+
+/* Reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+  background: #fff;
+}
+
+/* =============================================
+   NAVBAR
+   ============================================= */
+.nav {
+  background: #1a1a2e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3rem;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  background: #22c55e;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 7px 16px;
+  border-radius: 6px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #fff;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.nav-login {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+
+.nav-login:hover {
+  color: #fff;
+}
+
+/* =============================================
+   HERO
+   ============================================= */
+.hero {
+  background: #f4f5f7;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  padding: 0 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 480px;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-size: 52px;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.hero-content .subtitle {
+  font-size: 22px;
+  color: #5bb8d4;
+  font-weight: 400;
+  margin-bottom: 28px;
+}
+
+.hero-btn {
+  display: inline-block;
+  background: #1a1a2e;
+  color: #fff;
+  border: none;
+  padding: 13px 32px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.hero-btn:hover {
+  background: #2a2a4e;
+}
+
+/* Hero decorative watch illustration */
+.hero-image {
+  position: absolute;
+  right: 6%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle at 60% 40%, #e2e8f0 0%, #c8d5e8 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.watch-icon {
+  width: 220px;
+  height: 260px;
+  background: #1a1a2e;
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+.watch-face {
+  width: 160px;
+  height: 160px;
+  background: #111;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.watch-face-inner {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: conic-gradient(#d97706 0deg 120deg, #92400e 120deg 200deg, #f59e0b 200deg 280deg, #b45309 280deg 360deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clock-hands {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  background: white;
+  border-radius: 2px;
+}
+
+.hand-hour {
+  width: 3px;
+  height: 32px;
+  margin-left: -1.5px;
+  transform: rotate(-30deg);
+}
+
+.hand-min {
+  width: 2px;
+  height: 44px;
+  margin-left: -1px;
+  transform: rotate(120deg);
+}
+
+/* =============================================
+   FEATURES
+   ============================================= */
+.features {
+  padding: 70px 3rem;
+  background: #fff;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.feature-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #1a1a2e;
+}
+
+.feature-desc {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.65;
+}
+
+/* =============================================
+   QUOTE SECTION
+   ============================================= */
+.quote-section {
+  padding: 60px 3rem;
+  background: #fafafa;
+  text-align: center;
+}
+
+.quote-marks {
+  font-size: 60px;
+  color: #dde3ec;
+  line-height: 1;
+  margin-bottom: -12px;
+  font-family: Georgia, serif;
+}
+
+.quote-text {
+  font-size: 17px;
+  color: #444;
+  max-width: 820px;
+  margin: 0 auto 14px;
+  line-height: 1.7;
+}
+
+.quote-credit {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #aaa;
+}
+
+/* =============================================
+   SUBSCRIBE BANNER
+   ============================================= */
+.subscribe {
+  background: #1a1a2e;
+  padding: 48px 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.subscribe-text h3 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.subscribe-text p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.subscribe-form {
+  display: flex;
+}
+
+.subscribe-input {
+  padding: 12px 18px;
+  font-size: 13px;
+  border: none;
+  width: 240px;
+  outline: none;
+  color: #333;
+}
+
+.subscribe-btn {
+  background: #5bb8d4;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.subscribe-btn:hover {
+  background: #3fa3bf;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.footer {
+  padding: 50px 3rem 36px;
+  background: #fff;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 3rem;
+  border-top: 1px solid #eee;
+}
+
+.footer-brand h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 12px;
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: #aaa;
+  line-height: 1.7;
+}
+
+.footer-col h4 {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 16px;
+}
+
+.footer-col a {
+  display: block;
+  font-size: 12px;
+  color: #999;
+  text-decoration: none;
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover {
+  color: #1a1a2e;
+}
+
+.footer-contact p {
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 6px;
+}
+
+.footer-contact strong {
+  display: block;
+  color: #1a1a2e;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.footer-contact .mt {
+  margin-top: 12px;
+}
+
+/* Footer Bottom Bar */
+.footer-bottom {
+  padding: 16px 3rem;
+  background: #fafafa;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-size: 11px;
+  color: #bbb;
+  letter-spacing: 0.04em;
+}
+
+/* =============================================
+   RESPONSIVE (basic)
+   ============================================= */
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero-image {
+    display: none;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .subscribe {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav {
+    padding: 0 1.5rem;
+  }
+
+  .hero {
+    padding: 2rem 1.5rem;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .features {
+    padding: 40px 1.5rem;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+    padding: 2rem 1.5rem;
+  }
+
+  .subscribe {
+    padding: 2rem 1.5rem;
+  }
+
+  .subscribe-input {
+    width: 180px;
+  }
+}

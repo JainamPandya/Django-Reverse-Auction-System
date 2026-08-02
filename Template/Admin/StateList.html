@@ -1,0 +1,70 @@
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% include 'Admin/header.html' %}
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            {% block content %}
+            <h2 style="margin-bottom: 20px; font-weight: 700; color: #333; text-align: center;">State List</h2>
+            <a href="{% url 'StateTrans' %}" class="btn btn-outline-success">Add New</a>
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="border-bottom font-weight-bold">
+                    <tr>
+                        <th>State Id</th>
+                        <th>State Name</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for list in StateList %}
+                    <Tr>
+                        <Td>{{list.StateId}}</Td>
+                        <Td>{{list.StateName}}</Td>
+                        <Td><a href="{% url 'StateTrans' list.StateId %}" class="btn btn-outline-success">Update</a>
+                        </Td>
+                        </Td>
+                        <Td>
+                            <a href="{% url 'StateDelete' list.StateId %}" class="btn btn-outline-danger btn-sm">
+                                Delete
+                            </a>
+                        </Td>
+                    </Tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% endblock content%}
+        </div>
+    </div>
+</div>
+</div>
+</div>
+
+<style>
+    table {
+        background-color: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    thead {
+        background-color: #007bff;
+        color: white;
+    }
+
+    th,
+    td {
+        font-size: 14px;
+        padding: 10px;
+        white-space: nowrap;
+    }
+
+    td img {
+        border-radius: 6px;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f2f2f2;
+    }
+</style>

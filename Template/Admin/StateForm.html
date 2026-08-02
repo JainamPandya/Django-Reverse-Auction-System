@@ -1,0 +1,16 @@
+{% load static %}
+{% load crispy_forms_tags %}
+{% include 'Admin/header.html' %}
+
+{% block content %}
+<div class="container">
+    <div>
+    <header class="form-header">State form</header>
+    <form method="post" action="" autocomplete="" style="width: 400px">
+        {% csrf_token %}
+        {{form.StateName|as_crispy_field}}
+        <input type="submit" name="submit" value="save" class="savebtn">
+    </form>
+</div>
+</div>
+{% endblock content %}

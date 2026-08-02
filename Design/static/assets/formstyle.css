@@ -1,0 +1,79 @@
+ 
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;   /* 👈 change this */
+    min-height: 100vh;
+    padding-top: 100px;         /* small safe spacing */
+}
+ 
+.savebtn {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    padding: 15px 40px;
+    margin-left: 140px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.savebtn:hover {
+    background: linear-gradient(135deg, #0056b3, #007bff);
+}
+
+.form-header {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.form-header::after {
+    content: "";
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    display: block;
+    margin: 0px auto 0;
+    border-radius: 2px;
+}
+
+.form-box {
+    width: 400px;
+}
+
+.list-container {
+    max-width: 1300px;   /* control overall width */
+    margin: 0 auto;      /* centers and adds equal spacing */
+    padding: 100px 10px 10px; /* top + side spacing */
+}
+table {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+thead {
+    background-color: #007bff;
+    color: white;
+}
+
+th, td {
+    font-size: 14px;
+    padding: 10px;
+    white-space: nowrap;
+}
+
+td img {
+    border-radius: 6px;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f2f2f2;
+}

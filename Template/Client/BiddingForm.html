@@ -1,0 +1,65 @@
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% include 'Client/header.html' %}
+
+{% block content %}
+
+<div class="container">
+    <div>
+    <h2 class="form-header">Bidding Form</h2>
+
+    <form method="POST" action="{% url 'BiddingTranss' %}">
+        {% csrf_token %}
+
+        <!-- Pending Coins -->
+        <p>
+            <label>Pending Coin:</label>
+            <input type="text" name="PendingCoin" value="{{ PendingCoin }}" readonly>
+        </p>
+
+        <!-- Item ID -->
+        <p>
+            <label for="ItemId">Item Name:</label>
+            <input type="text" id="ItemId" name="ItemId" value="{{ ItemId }}">
+        </p>
+
+        <!-- User -->
+        <p>
+            <label for="User">User:</label>
+            <input type="text" id="User" name="User" value="{{ request.session.User }}">
+        </p>
+
+        <!-- Date -->
+        <p>
+            <label for="TDate">Date:</label>
+            <input type="text" id="TDate" name="TDate" value="{{ TDate|date:'Y-m-d' }}">
+        </p>
+
+        <!-- Bid Amount -->
+        <p>
+            <label for="Coin">Bid Amount:</label>
+            <input type="number" id="Coin" name="Coin">
+        </p>
+
+        <!-- Submit -->
+        <p>
+            <input type="submit" value="Submit" class="savebtn">
+        </p>
+
+        <!-- Message -->
+        <p>
+            {{ msg }}
+
+            {% if msg == "Insufficient Coin" %}
+                <br>
+                <a href="{% url 'AddCoins' %}">Add Coins</a>
+            {% endif %}
+        </p>
+
+    </form>
+    
+</div>
+</div>
+
+{% endblock content %}

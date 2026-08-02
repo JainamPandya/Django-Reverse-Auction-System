@@ -1,0 +1,139 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        body {
+            background: #f5f6fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-container {
+            min-height: calc(100vh - 100px);
+            display: flex;
+            justify-content: center;
+            padding-top: 120px;
+            align-items: center;
+        }
+
+        .login-card {
+            background: #fff;
+            padding: 40px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .login-card h2 {
+            margin-bottom: 20px;
+            color: brown;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        input[type=text],
+        input[type=password] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input[type=text]:focus,
+        input[type=password]:focus {
+            border-color: #28a745;
+        }
+
+        .radio-group {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 15px;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-login:hover {
+            background: #218838;
+        }
+
+        .error-msg {
+            color: red;
+            margin-top: 10px;
+        }
+
+        .forgot-link {
+            font-size: 14px;
+            color: #007bff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .forgot-link:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'header.html' %}
+
+    <div class="login-container">
+        {% block content %}
+
+        <div class="login-card">
+            <h2>Login</h2>
+
+            <form action="{% url 'login' %}" method="POST" autocomplete="off">
+                {% csrf_token %}
+
+                <div class="radio-group">
+                    <label><input type="radio" name="User" value="Admin" required> Admin</label>
+                    <label><input type="radio" name="User" value="User"> User</label>
+                    <label><input type="radio" name="User" value="Seller"> Seller</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" name="Username" placeholder="Username" value="{{Username}}" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" name="Password" placeholder="Password" required>
+                </div>
+
+                <button type="submit" class="btn-login">Login</button>
+                <div style="margin-top: 10px;">
+                    <a href="{%url 'fpw' %}" class="forgot-link">Forgot Password?</a>
+                </div>
+
+                <div class="error-msg">
+                    {{msg}}
+                </div>
+                
+            </form>
+        </div>
+
+        {% endblock content %}
+    </div>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+ 
+{% load static %}
+{% load crispy_forms_tags %}
+{% include 'header.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="form-box">
+    
+    <header class="form-header">User Registration</header>
+    <form method="post" action="" autocomplete="" enctype="multipart/form-data" style="width: 400px">
+        {% csrf_token %}
+        {{form.BuyerName|as_crispy_field}}
+        {{form.Email|as_crispy_field}}
+        {{form.Username|as_crispy_field}}
+        {{form.Password|as_crispy_field}}
+        {{form.Phone|as_crispy_field}}
+        {{form.Img|as_crispy_field}}
+        <input type="submit" name="submit" value="Save" class="savebtn">
+    </form>
+    </div>
+</div>
+{% endblock content %}

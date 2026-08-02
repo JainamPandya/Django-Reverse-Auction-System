@@ -1,0 +1,71 @@
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% include 'Client/header.html' %}
+
+<div class="list-container" style="padding-top: 100px;">
+    {% block content %}
+
+    <div class="row">
+        {% for list in ItemList %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+
+                {% if list.Img %}
+                <img src="{{ list.Img.url }}" class="card-img-top" height="200px">
+                {% else %}
+                <img src="{% static 'images/no-image.png' %}" class="card-img-top" height="200px">
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h5 class="card-title">{{ list.ItemName }}</h5>
+
+                    <p><strong>Item ID:</strong> {{ list.ItemId }}</p>
+                    <p><strong>Category:</strong> {{ list.CategoryId.CategoryName }}</p>
+                    <p><strong>Sub Category:</strong> {{ list.SubCategoryId.SubCategoryName }}</p>
+                    <p><strong>Seller:</strong> {{ list.SellerId.SellerName }}</p>
+                    <p><strong>Price:</strong> ₹{{ list.Price }}</p>
+                    <p><strong>Duration:</strong> {{ list.Duration }}</p>
+                    <p><strong>Status:</strong> {{ list.Status }}</p>
+
+                    <p><strong>Start:</strong> {{ list.StartDate }}</p>
+                    <p><strong>End:</strong> {{ list.EndDate }}</p>
+                    <p><strong>Time Left:</strong> <span class="timer"
+                            data-enddate="{{ list.EndDate|date:'c' }}"></span></p>
+
+                    <a href="{% url 'BiddingTrans' %}?id={{list.ItemName}}" class="btn btn-success w-100">
+                        BID
+                    </a>
+
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% endblock content %}
+</div>
+
+<script>
+    function updateTimers() {
+        const timers = document.querySelectorAll('.timer');
+        timers.forEach(timer => {
+            const endDateStr = timer.getAttribute('data-enddate');
+            const endDate = new Date(endDateStr);
+            const now = new Date();
+            const diff = endDate - now;
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                timer.textContent = `${days}d ${hours}h ${minutes}m ${seconds} s`;
+            } else {
+                timer.textContent = 'Ended';
+            }
+        });
+    }
+    setInterval(updateTimers, 1000);
+    updateTimers();
+</script>

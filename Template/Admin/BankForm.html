@@ -1,0 +1,19 @@
+{% load static %}
+{% load crispy_forms_tags %}
+{% include 'Admin/header.html' %}
+{% block content %}
+<div class="container">
+    <div>
+    <header class="form-header">Bank form</header>
+    <form method="post" action="" autocomplete="" style="width: 400px">
+        {% csrf_token %}
+        {{form.AccHolderName|as_crispy_field}}
+        {{form.IFSC|as_crispy_field}}
+        {{form.AccountNo|as_crispy_field}}
+        {{form.BuyerId|as_crispy_field}}
+        <input type="submit" name="submit" value="Save" class="savebtn">
+     
+    </form>
+    </div>
+</div>
+{% endblock content %}

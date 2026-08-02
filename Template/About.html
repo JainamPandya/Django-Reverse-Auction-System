@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — Reverse Auction System</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f9f8f5; color: #2C2C2A; }
+
+    .hero {
+      background: linear-gradient(135deg, #EAF3DE 0%, #E6F1FB 60%, #EEEDFE 100%);
+      padding: 72px 40px 60px;
+      text-align: center;
+      border-bottom: 0.5px solid #D3D1C7;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #3B6D11;
+      color: #EAF3DE;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: 38px;
+      font-weight: 500;
+      color: #042C53;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .hero h1 span { color: #185FA5; }
+    .hero p {
+      font-size: 17px;
+      color: #5F5E5A;
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .section { padding: 56px 40px; max-width: 960px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #185FA5;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 26px;
+      font-weight: 500;
+      color: #042C53;
+      margin-bottom: 12px;
+    }
+    .section-desc {
+      font-size: 16px;
+      color: #5F5E5A;
+      line-height: 1.75;
+      max-width: 640px;
+      margin-bottom: 36px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border: 0.5px solid #D3D1C7;
+      border-radius: 14px;
+      padding: 24px 20px;
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 20px;
+    }
+    .icon-blue { background: #E6F1FB; }
+    .icon-green { background: #EAF3DE; }
+    .icon-purple { background: #EEEDFE; }
+    .icon-amber { background: #FAEEDA; }
+    .icon-coral { background: #FAECE7; }
+    .icon-teal { background: #E1F5EE; }
+
+    .card h3 {
+      font-size: 15px;
+      font-weight: 500;
+      color: #042C53;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 13px;
+      color: #888780;
+      line-height: 1.6;
+    }
+
+    .how-it-works {
+      background: #fff;
+      padding: 56px 40px;
+      border-top: 0.5px solid #D3D1C7;
+      border-bottom: 0.5px solid #D3D1C7;
+    }
+    .how-inner { max-width: 960px; margin: 0 auto; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0;
+      margin-top: 36px;
+      position: relative;
+    }
+
+    .step { text-align: center; padding: 20px 16px; position: relative; }
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 36px;
+      width: 0.5px; height: 40px;
+      background: #D3D1C7;
+    }
+    .step-num {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 500;
+      margin: 0 auto 12px;
+    }
+    .num-1 { background: #E6F1FB; color: #0C447C; }
+    .num-2 { background: #EAF3DE; color: #27500A; }
+    .num-3 { background: #EEEDFE; color: #3C3489; }
+    .num-4 { background: #FAEEDA; color: #633806; }
+    .num-5 { background: #E1F5EE; color: #085041; }
+
+    .step h4 { font-size: 13px; font-weight: 500; color: #042C53; margin-bottom: 6px; }
+    .step p { font-size: 12px; color: #888780; line-height: 1.5; }
+
+    .roles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .role-card {
+      border-radius: 14px;
+      padding: 28px 24px;
+      border: 0.5px solid transparent;
+    }
+    .role-seller { background: #EAF3DE; border-color: #C0DD97; }
+    .role-buyer  { background: #E6F1FB; border-color: #B5D4F4; }
+    .role-admin  { background: #EEEDFE; border-color: #CECBF6; }
+
+    .role-tag {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .tag-s { color: #3B6D11; }
+    .tag-b { color: #185FA5; }
+    .tag-a { color: #534AB7; }
+
+    .role-card h3 { font-size: 18px; font-weight: 500; margin-bottom: 10px; color: #042C53; }
+    .role-card ul { list-style: none; padding: 0; }
+    .role-card ul li {
+      font-size: 13px; color: #5F5E5A; padding: 5px 0;
+      border-bottom: 0.5px solid rgba(0,0,0,0.07);
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .role-card ul li::before { content: '→'; font-size: 11px; margin-top: 2px; opacity: 0.5; flex-shrink: 0; }
+    .role-card ul li:last-child { border-bottom: none; }
+
+    .mission-box {
+      background: #042C53;
+      border-radius: 16px;
+      padding: 48px 40px;
+      text-align: center;
+      color: #E6F1FB;
+      margin: 0 40px 56px;
+      max-width: 960px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .mission-box h2 { font-size: 26px; font-weight: 500; margin-bottom: 14px; color: #E6F1FB; }
+    .mission-box p { font-size: 16px; line-height: 1.7; color: #B5D4F4; max-width: 560px; margin: 0 auto; }
+
+    .footer {
+      background: #fff;
+      border-top: 0.5px solid #D3D1C7;
+      padding: 28px 40px;
+      text-align: center;
+      font-size: 13px;
+      color: #888780;
+    }
+    .footer span { color: #185FA5; font-weight: 500; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 20px 40px; }
+      .hero h1 { font-size: 26px; }
+      .section { padding: 40px 20px; }
+      .how-it-works { padding: 40px 20px; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .step:not(:last-child)::after { display: none; }
+      .mission-box { margin: 0 20px 40px; padding: 36px 24px; }
+      .footer { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">About us</div>
+    <h1>The smarter way to <span>buy &amp; sell</span><br>through reverse auctions</h1>
+    <p>A competitive, time-driven platform where sellers list products and buyers bid with virtual coins — fair, transparent, and fast.</p>
+  </div>
+
+  <!-- What we do -->
+  <div class="section">
+    <div class="section-label">What we do</div>
+    <div class="section-title">Redefining auctions for the digital age</div>
+    <div class="section-desc">Our Reverse Auction System brings buyers and sellers together in a structured, engaging environment. Products go live after admin approval, bids are tracked in real time, and coin balances keep the process controlled and fair for everyone.</div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon icon-blue">🏷</div>
+        <h3>Live auctions</h3>
+        <p>Every listing runs on a timer. Buyers compete before the clock hits zero, creating real excitement.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-green">🪙</div>
+        <h3>Coin-based bidding</h3>
+        <p>Bids are placed using virtual coins, giving every participant a structured and equal playing field.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-purple">✅</div>
+        <h3>Admin approval</h3>
+        <p>Every product listing is reviewed and approved by an admin before it goes live, ensuring quality.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-amber">📊</div>
+        <h3>Bid tracking</h3>
+        <p>The system tracks all bids and coin transactions in real time so nothing slips through the cracks.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-coral">⏱</div>
+        <h3>Time-based competition</h3>
+        <p>Only active auctions are visible. Once time runs out, the platform determines the outcome automatically.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-teal">🔒</div>
+        <h3>Secure transactions</h3>
+        <p>Coin balances are managed securely and every transaction is logged for full accountability.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <div class="how-it-works">
+    <div class="how-inner">
+      <div class="section-label">How it works</div>
+      <div class="section-title">From listing to winning — in 5 steps</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num num-1">1</div>
+          <h4>Seller lists item</h4>
+          <p>Sellers upload their product with details, images, and a starting price.</p>
+        </div>
+        <div class="step">
+          <div class="step-num num-2">2</div>
+          <h4>Admin approves</h4>
+          <p>Our admin team reviews the listing before it goes live to buyers.</p>
+        </div>
+        <div class="step">
+          <div class="step-num num-3">3</div>
+          <h4>Auction goes live</h4>
+          <p>The countdown starts. The product becomes visible and open for bids.</p>
+        </div>
+        <div class="step">
+          <div class="step-num num-4">4</div>
+          <h4>Buyers bid with coins</h4>
+          <p>Buyers use their coin balance to place competitive bids before time runs out.</p>
+        </div>
+        <div class="step">
+          <div class="step-num num-5">5</div>
+          <h4>Winner determined</h4>
+          <p>When the timer ends, the platform automatically determines the outcome.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Roles -->
+  <div class="section">
+    <div class="section-label">Who's involved</div>
+    <div class="section-title">Three roles, one platform</div>
+    <div class="roles">
+      <div class="role-card role-seller">
+        <div class="role-tag tag-s">Seller</div>
+        <h3>List &amp; manage</h3>
+        <ul>
+          <li>Upload product details and images</li>
+          <li>Set starting price and duration</li>
+          <li>Track listing status and bids</li>
+          <li>Manage active and past auctions</li>
+        </ul>
+      </div>
+      <div class="role-card role-buyer">
+        <div class="role-tag tag-b">Buyer</div>
+        <h3>Bid &amp; win</h3>
+        <ul>
+          <li>Browse live auctions in real time</li>
+          <li>Place bids using coin balance</li>
+          <li>Track bid history and status</li>
+          <li>Compete before the timer ends</li>
+        </ul>
+      </div>
+      <div class="role-card role-admin">
+        <div class="role-tag tag-a">Admin</div>
+        <h3>Approve &amp; control</h3>
+        <ul>
+          <li>Review and approve listings</li>
+          <li>Monitor platform activity</li>
+          <li>Manage users and coin balances</li>
+          <li>Ensure platform quality &amp; safety</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mission -->
+  <div style="padding: 0 40px 56px; max-width: 1040px; margin: 0 auto;">
+    <div class="mission-box">
+      <h2>Our mission</h2>
+      <p>To create a fair, engaging, and transparent auction experience — where time-based competition and structured bidding give every participant an equal shot at winning.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Built with care by the <span>Reverse Auction</span> team &nbsp;·&nbsp; Transparent bidding for everyone
+  </div>
+
+</body>
+</html>
